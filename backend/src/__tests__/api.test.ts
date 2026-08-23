@@ -36,9 +36,9 @@ describe('Store Rating Platform API Tests', () => {
   });
 
   describe('Authentication & Validation', () => {
-    it('should reject registration when name is shorter than 20 characters', async () => {
+    it('should reject registration when name is shorter than 10 characters', async () => {
       const res = await request(app).post('/api/auth/register').send({
-        name: 'Short Name',
+        name: 'Short', // 5 chars
         email: 'short.name@example.com',
         password: 'Password@123',
         address: '123 Test Street, New York, NY',

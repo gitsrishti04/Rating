@@ -12,12 +12,12 @@ export const passwordSchema = z
     message: 'Password must include at least one special character',
   });
 
-// Name requirement: Min 20 characters, Max 60 characters
+// Name requirement: Min 10 characters, Max 60 characters
 export const nameSchema = z
   .string()
   .trim()
-  .min(20, { message: 'Name must be between 20 and 60 characters' })
-  .max(60, { message: 'Name must be between 20 and 60 characters' });
+  .min(10, { message: 'Name must be between 10 and 60 characters' })
+  .max(60, { message: 'Name must be between 10 and 60 characters' });
 
 // Address requirement: Max 400 characters
 export const addressSchema = z

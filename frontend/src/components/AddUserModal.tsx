@@ -30,7 +30,7 @@ export const AddUserModal: React.FC<AddUserModalProps> = ({
   const [fieldErrors, setFieldErrors] = useState<Record<string, string>>({});
 
   // Validations
-  const isNameValid = name.trim().length >= 20 && name.trim().length <= 60;
+  const isNameValid = name.trim().length >= 10 && name.trim().length <= 60;
   const isEmailValid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim());
   const isAddressValid = address.trim().length > 0 && address.trim().length <= 400;
   const isPasswordLength = password.length >= 8 && password.length <= 16;
@@ -148,14 +148,14 @@ export const AddUserModal: React.FC<AddUserModalProps> = ({
         <div className="form-group">
           <label className="form-label" htmlFor="newName">
             Full Name <span style={{ fontSize: '0.75rem', color: isNameValid ? '#34d399' : 'var(--text-muted)' }}>
-              ({name.length}/20-60 chars)
+              ({name.length}/10-60 chars)
             </span>
           </label>
           <input
             id="newName"
             type="text"
             className={`form-input ${fieldErrors.name ? 'error' : ''}`}
-            placeholder="e.g. Jonathan Alexander Higgins"
+            placeholder="e.g. Jonathan Higgins"
             value={name}
             maxLength={60}
             onChange={(e) => setName(e.target.value)}
@@ -164,7 +164,7 @@ export const AddUserModal: React.FC<AddUserModalProps> = ({
           {fieldErrors.name && <span className="form-error">{fieldErrors.name}</span>}
           {name.length > 0 && !isNameValid && (
             <span className="form-help" style={{ color: '#f87171' }}>
-              Name must be between 20 and 60 characters long ({name.length} chars entered)
+              Name must be between 10 and 60 characters long ({name.length} chars entered)
             </span>
           )}
         </div>

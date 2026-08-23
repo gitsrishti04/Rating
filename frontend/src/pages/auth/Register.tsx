@@ -18,9 +18,8 @@ export const Register: React.FC<RegisterProps> = ({ onNavigate }) => {
   const [isLoading, setIsLoading] = useState(false);
   const [fieldErrors, setFieldErrors] = useState<Record<string, string>>({});
 
-  // Strict Validation logic from challenge specification:
-  // Name: Min 20 characters, Max 60 characters
-  const isNameValid = name.trim().length >= 20 && name.trim().length <= 60;
+  // Name: Min 10 characters, Max 60 characters
+  const isNameValid = name.trim().length >= 10 && name.trim().length <= 60;
 
   // Email: standard validation
   const isEmailValid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim());
@@ -82,14 +81,14 @@ export const Register: React.FC<RegisterProps> = ({ onNavigate }) => {
                   color: isNameValid ? '#34d399' : name.length > 0 ? '#f87171' : 'var(--text-muted)',
                 }}
               >
-                {name.length}/20-60 characters
+                {name.length}/10-60 characters
               </span>
             </label>
             <input
               id="regName"
               type="text"
               className={`form-input ${fieldErrors.name ? 'error' : ''}`}
-              placeholder="e.g. Jonathan Alexander Higgins"
+              placeholder="e.g. Jonathan Higgins"
               value={name}
               maxLength={60}
               onChange={(e) => setName(e.target.value)}
@@ -98,7 +97,7 @@ export const Register: React.FC<RegisterProps> = ({ onNavigate }) => {
             {fieldErrors.name && <span className="form-error">{fieldErrors.name}</span>}
             {name.length > 0 && !isNameValid && (
               <span className="form-help" style={{ color: '#f87171' }}>
-                Name must be between 20 and 60 characters ({name.length} characters entered)
+                Name must be between 10 and 60 characters ({name.length} characters entered)
               </span>
             )}
           </div>

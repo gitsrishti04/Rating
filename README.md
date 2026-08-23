@@ -61,7 +61,7 @@ All validation rules are strictly verified on **both Frontend and Backend (Zod &
 
 | Field | Validation Rule |
 |---|---|
-| **Name** | Min 20 characters, Max 60 characters |
+| **Name** | Min 10 characters, Max 60 characters |
 | **Address** | Max 400 characters (non-empty) |
 | **Password** | 8-16 characters, must include at least one uppercase letter (`A-Z`) and at least one special character (`!@#$%^&*...`) |
 | **Email** | Valid RFC 5322 email format |
